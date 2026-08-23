@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUGAR TRAP — Kenali Jebakanmu. Putus Rantainya.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#160F0A;
+  --bg-2:#1D140D;
+  --surface:#271B12;
+  --surface-2:#312216;
+  --line:rgba(245,238,225,0.10);
+  --line-strong:rgba(245,238,225,0.20);
+  --amber:#E8A33D;
+  --amber-soft:#F0C77E;
+  --amber-dim:#9C6F27;
+  --trap:#E1543A;
+  --trap-soft:#F2A392;
+  --good:#7FB88A;
+  --cream:#F5EEE1;
+  --muted:#A8987F;
+  --muted-2:#7C6C56;
+  --font-d:'Fraunces',serif;
+  --font-b:'Inter',sans-serif;
+  --font-m:'JetBrains Mono',monospace;
+  --radius:18px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--cream);
+  font-family:var(--font-b);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image:
+    radial-gradient(circle at 15% 8%, rgba(232,163,61,0.09), transparent 40%),
+    radial-gradient(circle at 85% 60%, rgba(225,84,58,0.08), transparent 45%);
+  pointer-events:none;
+  z-index:0;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;}
+button{font-family:inherit;}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+.eyebrow{
+  font-family:var(--font-m);
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--amber);
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--amber-dim);}
+h1,h2,h3{font-family:var(--font-d);font-weight:700;margin:0;letter-spacing:-0.01em;}
+p{margin:0;}
+.muted{color:var(--muted);}
+:focus-visible{outline:2px solid var(--amber-soft); outline-offset:3px; border-radius:6px;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky; top:0; z-index:40;
+  background:rgba(22,15,10,0.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{
+  max-width:960px;margin:0 auto;padding:16px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo{font-family:var(--font-d);font-weight:800;font-size:20px;letter-spacing:-0.02em;}
+.logo span{color:var(--amber);}
+.nav-links{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted);}
+.nav-links a{text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--amber-soft);}
+@media (max-width:680px){.nav-links{display:none;}}
+
+/* ---------- HERO ---------- */
+.hero{padding:88px 0 70px;position:relative;overflow:hidden;}
+.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center;}
+@media (max-width:800px){.hero-grid{grid-template-columns:1fr;}}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:0.98;}
+.hero h1 em{font-style:normal;color:var(--amber);}
+.hero p.lede{margin-top:22px;font-size:17px;color:var(--muted);max-width:44ch;}
+.cta{
+  margin-top:32px;
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--amber);color:#1A1109;
+  font-weight:700;font-size:15px;
+  padding:15px 26px;border-radius:100px;border:none;cursor:pointer;
+  transition:transform .18s, box-shadow .18s, background .18s;
+  box-shadow:0 8px 24px -8px rgba(232,163,61,0.5);
+}
+.cta:hover{transform:translateY(-2px);background:var(--amber-soft);}
+.cta.ghost{background:transparent;color:var(--cream);border:1px solid var(--line-strong);box-shadow:none;}
+.cta.ghost:hover{border-color:var(--amber);color:var(--amber-soft);}
+
+.net-box{position:relative;aspect-ratio:1/1;max-width:420px;margin:0 auto;}
+.net-box svg{width:100%;height:100%;}
+.net-line{stroke:var(--amber-dim);stroke-width:1.4;opacity:.55;transition:opacity 1.2s ease, stroke-dashoffset 1.2s ease;}
+.net-node{font-size:30px;}
+.net-node-bg{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1;}
+.net-caption{
+  position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  font-family:var(--font-m);font-size:11px;color:var(--muted-2);
+  letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+}
+
+/* ---------- SECTION shell ---------- */
+section{padding:78px 0;border-top:1px solid var(--line);}
+.section-head{max-width:56ch;margin-bottom:40px;}
+.section-head h2{font-size:clamp(28px,4vw,38px);}
+.section-head p{margin-top:12px;color:var(--muted);font-size:16px;}
+
+/* ---------- QUIZ ---------- */
+.quiz-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:36px;max-width:640px;
+}
+.quiz-progress{display:flex;gap:6px;margin-bottom:28px;}
+.quiz-progress i{flex:1;height:4px;border-radius:4px;background:var(--line-strong);transition:background .3s;}
+.quiz-progress i.done{background:var(--amber);}
+.quiz-progress i.current{background:var(--amber-dim);}
+.q-count{font-family:var(--font-m);font-size:12px;color:var(--muted-2);letter-spacing:.08em;margin-bottom:10px;}
+.q-text{font-family:var(--font-d);font-size:23px;font-weight:600;margin-bottom:24px;line-height:1.3;}
+.q-options{display:flex;flex-direction:column;gap:10px;}
+.q-opt{
+  text-align:left;background:var(--surface-2);border:1px solid var(--line);
+  color:var(--cream);padding:15px 18px;border-radius:12px;cursor:pointer;font-size:15px;
+  display:flex;align-items:center;gap:14px;transition:border-color .18s, background .18s;
+}
+.q-opt:hover{border-color:var(--amber-dim);}
+.q-opt .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted-2);flex-shrink:0;transition:.18s;}
+.q-opt.sel{border-color:var(--amber);background:rgba(232,163,61,0.09);}
+.q-opt.sel .dot{background:var(--amber);border-color:var(--amber);}
+.q-nav{display:flex;justify-content:space-between;margin-top:28px;}
+.q-nav button{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;}
+.q-nav button:hover{color:var(--cream);}
+.q-nav button.primary{
+  background:var(--amber);color:#1A1109;font-weight:700;padding:11px 22px;border-radius:100px;
+}
+.q-nav button.primary:disabled{opacity:.35;cursor:not-allowed;}
+.q-disclaimer{margin-top:20px;font-size:12.5px;color:var(--muted-2);border-top:1px solid var(--line);padding-top:16px;}
+.hidden{display:none !important;}
+
+/* ---------- RESULT ---------- */
+.result-card{
+  background:linear-gradient(160deg, var(--surface), var(--surface-2));
+  border:1px solid var(--line-strong);border-radius:var(--radius);padding:40px;max-width:640px;
+}
+.risk-tag{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--font-m);
+  font-size:12px;letter-spacing:.1em;padding:6px 14px;border-radius:100px;text-transform:uppercase;
+}
+.risk-low{background:rgba(127,184,138,0.15);color:var(--good);}
+.risk-med{background:rgba(232,163,61,0.15);color:var(--amber-soft);}
+.risk-high{background:rgba(225,84,58,0.16);color:var(--trap-soft);}
+.result-title{font-size:30px;margin-top:16px;}
+.result-title span{color:var(--amber);}
+.result-score{font-family:var(--font-m);color:var(--muted);font-size:14px;margin-top:8px;}
+.result-copy{margin-top:18px;color:var(--muted);font-size:15px;}
+.result-note{
+  margin-top:24px;font-size:13px;color:var(--muted-2);background:var(--bg-2);
+  border-left:2px solid var(--amber-dim);padding:12px 16px;border-radius:6px;
+}
+
+/* ---------- TRAP CARDS ---------- */
+.trap-grid{display:flex;flex-direction:column;gap:14px;}
+.trap-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:border-color .2s;
+}
+.trap-card.match{border-color:var(--amber);}
+.trap-head{
+  width:100%;background:none;border:none;color:var(--cream);text-align:left;cursor:pointer;
+  padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.trap-id{font-family:var(--font-m);font-size:11px;color:var(--muted-2);letter-spacing:.08em;}
+.trap-name{font-family:var(--font-d);font-weight:700;font-size:19px;margin-top:2px;display:flex;align-items:center;gap:10px;}
+.trap-card.match .trap-name::after{
+  content:"Trap-mu";font-family:var(--font-m);font-size:10px;background:var(--amber);color:#1A1109;
+  padding:3px 9px;border-radius:100px;letter-spacing:.06em;text-transform:uppercase;
+}
+.trap-chev{color:var(--muted-2);transition:transform .25s;flex-shrink:0;}
+.trap-card.open .trap-chev{transform:rotate(180deg);}
+.trap-body{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.trap-card.open .trap-body{max-height:400px;}
+.trap-body-in{padding:0 22px 24px;}
+.trap-flow{display:flex;flex-direction:column;gap:0;font-size:14.5px;}
+.trap-flow .step{padding:12px 16px;border-radius:10px;background:var(--surface-2);}
+.trap-flow .arrow{color:var(--muted-2);text-align:center;padding:4px 0;font-family:var(--font-m);font-size:12px;}
+.trap-flow .habit{border-left:2px solid var(--trap);}
+.trap-flow .alt{border-left:2px solid var(--good);}
+
+/* ---------- CHALLENGE ---------- */
+.challenge-select{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.chip{
+  background:var(--surface-2);border:1px solid var(--line);color:var(--muted);
+  padding:9px 16px;border-radius:100px;font-size:13.5px;cursor:pointer;transition:.18s;
+}
+.chip.active{background:var(--amber);color:#1A1109;border-color:var(--amber);font-weight:600;}
+.challenge-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;}
+.challenge-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:26px;flex-wrap:wrap;}
+.fire-count{font-family:var(--font-m);font-size:14px;color:var(--amber-soft);}
+.day-list{display:flex;flex-direction:column;gap:10px;}
+.day-row{
+  display:flex;align-items:center;gap:16px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:12px;padding:14px 18px;cursor:pointer;transition:.18s;
+}
+.day-row:hover{border-color:var(--amber-dim);}
+.day-row.done{border-color:var(--good);background:rgba(127,184,138,0.06);}
+.day-num{
+  font-family:var(--font-m);font-size:12px;color:var(--muted-2);width:30px;flex-shrink:0;
+}
+.day-check{
+  width:20px;height:20px;border-radius:6px;border:1.5px solid var(--muted-2);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:13px;transition:.18s;
+}
+.day-row.done .day-check{background:var(--good);border-color:var(--good);color:#12251A;}
+.day-text{font-size:14.5px;flex:1;}
+.day-row.done .day-text{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted-2);}
+.challenge-celebrate{
+  margin-top:22px;text-align:center;padding:22px;border-radius:14px;
+  background:rgba(232,163,61,0.08);border:1px solid var(--amber-dim);
+}
+.challenge-celebrate h3{font-size:20px;color:var(--amber-soft);}
+.challenge-celebrate p{margin-top:8px;color:var(--muted);font-size:14px;}
+
+/* ---------- JOURNAL ---------- */
+.journal-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);}
+table.journal{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px;}
+table.journal th, table.journal td{padding:13px 14px;text-align:center;border-bottom:1px solid var(--line);}
+table.journal th{font-family:var(--font-m);font-weight:500;color:var(--muted-2);text-transform:uppercase;font-size:11px;letter-spacing:.06em;background:var(--bg-2);}
+table.journal td:first-child, table.journal th:first-child{text-align:left;padding-left:20px;position:sticky;left:0;background:var(--surface);}
+table.journal th:first-child{background:var(--bg-2);}
+table.journal tr:last-child td{border-bottom:none;}
+.jcell{
+  width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line-strong);
+  cursor:pointer;margin:0 auto;display:flex;align-items:center;justify-content:center;
+  font-size:14px;transition:.15s;background:var(--surface-2);
+}
+.jcell.on{background:var(--good);border-color:var(--good);color:#12251A;}
+.journal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13.5px;color:var(--muted);flex-wrap:wrap;gap:12px;}
+.progress-bar{width:180px;height:6px;background:var(--line-strong);border-radius:6px;overflow:hidden;}
+.progress-bar i{display:block;height:100%;background:var(--amber);transition:width .3s;}
+
+/* ---------- LAB / GAME ---------- */
+.lab-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:34px;max-width:640px;}
+.lab-round{font-family:var(--font-m);font-size:12px;color:var(--muted-2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+.lab-q{font-family:var(--font-d);font-size:21px;font-weight:600;margin-bottom:22px;}
+.lab-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media (max-width:520px){.lab-options{grid-template-columns:1fr;}}
+.lab-opt{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:18px;
+  text-align:center;cursor:pointer;transition:.18s;
+}
+.lab-opt .emo{font-size:30px;margin-bottom:8px;}
+.lab-opt .lbl{font-size:14px;}
+.lab-opt:hover{border-color:var(--amber-dim);}
+.lab-opt.correct{border-color:var(--good);background:rgba(127,184,138,0.1);}
+.lab-opt.wrong{border-color:var(--trap);background:rgba(225,84,58,0.1);opacity:.7;}
+.lab-feedback{margin-top:20px;padding:16px 18px;border-radius:12px;background:var(--bg-2);font-size:14px;color:var(--muted);border-left:2px solid var(--amber-dim);}
+.lab-feedback strong{color:var(--amber-soft);}
+.lab-next{margin-top:18px;}
+.lab-score{font-family:var(--font-m);font-size:13px;color:var(--muted);}
+
+/* ---------- MYTH VS FACT ---------- */
+.myth-card{
+  max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px;position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:center;
+}
+.myth-tag{font-family:var(--font-m);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;}
+.myth-side{display:none;}
+.myth-side.show{display:block;}
+.myth-tag.m{color:var(--trap-soft);}
+.myth-tag.f{color:var(--good);}
+.myth-text{font-family:var(--font-d);font-size:19px;line-height:1.4;}
+.myth-fact-text{font-size:15px;color:var(--muted);margin-top:6px;}
+.myth-controls{display:flex;justify-content:space-between;align-items:center;margin-top:26px;}
+.myth-flip{background:var(--amber);color:#1A1109;border:none;padding:11px 20px;border-radius:100px;font-weight:700;font-size:13.5px;cursor:pointer;}
+.myth-arrows{display:flex;gap:8px;}
+.myth-arrows button{background:var(--surface-2);border:1px solid var(--line);color:var(--cream);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px;}
+.myth-dots{display:flex;gap:6px;justify-content:center;margin-top:20px;}
+.myth-dots i{width:6px;height:6px;border-radius:50%;background:var(--line-strong);}
+.myth-dots i.on{background:var(--amber);}
+
+/* ---------- EXPERT ---------- */
+.expert-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:34px;max-width:640px;}
+.expert-card textarea{
+  width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--cream);
+  padding:14px 16px;font-family:var(--font-b);font-size:14.5px;resize:vertical;min-height:96px;
+}
+.expert-card textarea:focus{border-color:var(--amber-dim);outline:none;}
+.expert-send{margin-top:14px;background:var(--amber);color:#1A1109;border:none;padding:12px 22px;border-radius:100px;font-weight:700;cursor:pointer;font-size:14px;}
+.expert-msg{margin-top:14px;font-size:13.5px;color:var(--good);display:none;}
+.expert-proto{margin-top:18px;font-size:12px;color:var(--muted-2);border-top:1px solid var(--line);padding-top:14px;}
+
+/* ---------- FOOTER ---------- */
+footer{padding:50px 0 70px;}
+.foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.foot-tag{font-family:var(--font-d);font-size:17px;color:var(--muted);}
+.foot-small{font-size:12.5px;color:var(--muted-2);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="logo">SUGAR <span>TRAP</span></div>
+    <ul class="nav-links">
+      <li><a href="#check">Cek</a></li>
+      <li><a href="#traps">Jebakan</a></li>
+      <li><a href="#challenge">Challenge</a></li>
+      <li><a href="#journal">Journal</a></li>
+      <li><a href="#lab">Lab</a></li>
+      <li><a href="#myth">Mitos</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Interactive Behavioral Intervention</div>
+      <h1>Kebiasaan kecilmu<br>bisa jadi <em>jebakan</em> gula.</h1>
+      <p class="lede">Setiap gelas minuman manis, setiap malam kurang tidur, setiap jam duduk tanpa gerak — satu per satu menganyam jaring risiko diabetes. Sugar Trap membantumu menemukan jaring itu, sebelum ia menutup.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="#check" class="cta">Temukan Sugar Trap-mu →</a>
+        <a href="#traps" class="cta ghost">Lihat jenis jebakan</a>
+      </div>
+    </div>
+    <div class="net-box">
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <g class="net-line" id="netLines"></g>
+        <g id="netNodes"></g>
+      </svg>
+      <div class="net-caption">Jaring kebiasaan sehari-hari</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== QUIZ ===================== -->
+<section id="check">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">01 · Sugar Trap Check</div>
+      <h2>Seberapa dalam kamu terjebak?</h2>
+      <p>Jawab lima pertanyaan singkat dan jujur tentang kebiasaanmu. Ini bukan tes, tidak ada jawaban benar atau salah.</p>
+    </div>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div class="q-count" id="qCount">Pertanyaan 1 / 5</div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-options" id="qOptions"></div>
+      <div class="q-nav">
+        <button id="qBack" type="button">← Kembali</button>
+        <button id="qNext" class="primary" type="button" disabled>Lanjut →</button>
+      </div>
+      <div class="q-disclaimer">Hasil ini bukan diagnosis medis. Kuis ini hanya membantu mengenali pola kebiasaan yang mungkin bisa diperbaiki.</div>
+    </div>
+
+    <div class="result-card hidden" id="resultCard" style="margin-top:24px;">
+      <span class="risk-tag" id="riskTag">Risiko</span>
+      <h3 class="result-title" id="resultTitle"></h3>
+      <div class="result-score" id="resultScore"></div>
+      <p class="result-copy" id="resultCopy"></p>
+      <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+        <a href="#traps" class="cta" id="resultToTrap">Buka Trap-ku →</a>
+        <button class="cta ghost" id="qRetake" type="button">Ulangi kuis</button>
+      </div>
+      <div class="result-note">Ini bukan diagnosis medis. Hasil ini hanya membantu mengenali kebiasaan yang dapat diperbaiki — bukan status kesehatanmu.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRAP REVEAL ===================== -->
+<section id="traps">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">02 · Trap Reveal</div>
+      <h2>Bukalah tiap jebakan, satu per satu.</h2>
+      <p>Setiap kebiasaan punya alurnya sendiri: dari kebiasaan → dampak → alternatif. Klik untuk membukanya.</p>
+    </div>
+    <div class="trap-grid" id="trapGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== BREAK THE TRAP ===================== -->
+<section id="challenge">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">03 · Break the Trap</div>
+      <h2>Putuskan satu jaring dalam 7 hari.</h2>
+      <p>Pilih trap yang ingin kamu putus, lalu ikuti tantangan hariannya.</p>
+    </div>
+    <div class="challenge-select" id="challengeSelect"></div>
+    <div class="challenge-card">
+      <div class="challenge-top">
+        <div>
+          <div class="trap-id" id="chId"></div>
+          <h3 class="trap-name" id="chName" style="margin-top:4px;"></h3>
+        </div>
+        <div class="fire-count" id="chFire">🔥 0 / 7 trap broken</div>
+      </div>
+      <div class="day-list" id="chDays"></div>
+      <div class="challenge-celebrate hidden" id="chCelebrate">
+        <h3>🎉 YOU BROKE THE TRAP!</h3>
+        <p>Satu kebiasaan kecil yang kamu ubah minggu ini bisa menjadi langkah besar untuk kesehatanmu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== JOURNAL ===================== -->
+<section id="journal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">04 · Sugar Journal</div>
+      <h2>Pantau kebiasaanmu minggu ini.</h2>
+      <p>Centang kebiasaan baik yang berhasil kamu jalani tiap hari.</p>
+    </div>
+    <div class="journal-wrap">
+      <table class="journal" id="journalTable"></table>
+    </div>
+    <div class="journal-foot">
+      <span id="journalSummary">0 dari 35 dicentang minggu ini</span>
+      <div class="progress-bar"><i id="journalBar" style="width:0%"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LAB / MINI GAME ===================== -->
+<section id="lab">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">05 · Sugar Trap Lab</div>
+      <h2>Yang mana gulanya lebih banyak?</h2>
+      <p>Tebak dulu, baru lihat faktanya. Empat ronde, tanpa nilai mati.</p>
+    </div>
+    <div class="lab-card">
+      <div class="lab-round" id="labRound">Ronde 1 / 4</div>
+      <div class="lab-q" id="labQ">Mana yang mengandung gula tambahan paling banyak?</div>
+      <div class="lab-options" id="labOptions"></div>
+      <div class="lab-feedback hidden" id="labFeedback"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;">
+        <div class="lab-score" id="labScore">Skor: 0 / 4</div>
+        <button class="cta ghost hidden lab-next" id="labNext" type="button">Ronde berikutnya →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MYTH VS FACT ===================== -->
+<section id="myth">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">06 · Myth vs Fact</div>
+      <h2>Percaya ini? Geser dulu.</h2>
+      <p>Klik kartu untuk membalik dari mitos ke fakta.</p>
+    </div>
+    <div class="myth-card" id="mythCard">
+      <div class="myth-side show" id="mythFront">
+        <div class="myth-tag m">✕ Mitos</div>
+        <div class="myth-text" id="mythText"></div>
+      </div>
+      <div class="myth-side" id="mythBack">
+        <div class="myth-tag f">✓ Fakta</div>
+        <div class="myth-text myth-fact-text" id="factText"></div>
+      </div>
+      <div class="myth-controls">
+        <div class="myth-arrows">
+          <button id="mythPrev" type="button" aria-label="Sebelumnya">←</button>
+          <button id="mythNext" type="button" aria-label="Berikutnya">→</button>
+        </div>
+        <button class="myth-flip" id="mythFlip" type="button">Balik kartu</button>
+      </div>
+      <div class="myth-dots" id="mythDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ASK THE EXPERT ===================== -->
+<section id="expert">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">07 · Ask the Expert</div>
+      <h2>Masih bingung soal sesuatu?</h2>
+      <p>Kirim pertanyaanmu — dijawab oleh tenaga kesehatan, bukan mesin.</p>
+    </div>
+    <div class="expert-card">
+      <textarea id="expertInput" placeholder="Contoh: Apakah minum kopi setiap hari meningkatkan risiko diabetes?"></textarea>
+      <button class="expert-send" id="expertSend" type="button">Kirim pertanyaan</button>
+      <div class="expert-msg" id="expertMsg">✓ Terkirim. Tim kesehatan akan merespons secepatnya.</div>
+      <div class="expert-proto">* Bagian ini adalah rancangan tampilan (prototipe) untuk kebutuhan lomba/presentasi — pertanyaan tidak benar-benar dikirim ke server mana pun.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div class="foot-tag">Kenali Jebakanmu. Putus Rantainya.</div>
+      <div class="foot-small" style="margin-top:6px;">SUGAR TRAP — prototipe interaktif edukasi diabetes untuk generasi muda.</div>
+    </div>
+    <div class="foot-small">IDENTIFY → UNDERSTAND → BREAK → TRACK → SUSTAIN</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+
+/* ============ HERO NET ============ */
+const nodes = [
+  {x:60,y:70,e:"🥤"},{x:220,y:55,e:"🍰"},{x:150,y:150,e:"🪑"},
+  {x:50,y:220,e:"☕"},{x:240,y:215,e:"🌙"},{x:150,y:260,e:"🍜"}
+];
+const nodeLayer = document.getElementById('netNodes');
+const lineLayer = document.getElementById('netLines');
+let lineSvg = '';
+for(let i=0;i<nodes.length;i++){
+  for(let j=i+1;j<nodes.length;j++){
+    if(Math.random() > 0.45) continue;
+    lineSvg += `<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${nodes[j].x}" y2="${nodes[j].y}"/>`;
+  }
+}
+lineLayer.innerHTML = lineSvg;
+nodeLayer.innerHTML = nodes.map(n=>`
+  <circle class="net-node-bg" cx="${n.x}" cy="${n.y}" r="22"></circle>
+  <text class="net-node" x="${n.x}" y="${n.y+7}" text-anchor="middle">${n.e}</text>
+`).join('');
+
+/* ============ QUIZ DATA ============ */
+const questions = [
+  {
+    cat:'sugary_drinks',
+    text:'Seberapa sering kamu minum minuman berpemanis (teh kemasan, kopi kekinian, jus kemasan, minuman soda)?',
+    opts:[
+      {t:'Tidak pernah / jarang', v:0},
+      {t:'1–2 kali seminggu', v:1},
+      {t:'3–6 kali seminggu', v:2},
+      {t:'Hampir setiap hari', v:3},
+    ]
+  },
+  {
+    cat:'sweet_snacks',
+    text:'Seberapa sering kamu makan camilan manis (gorengan bergula, kue, cokelat, permen)?',
+    opts:[
+      {t:'Jarang, hanya sesekali', v:0},
+      {t:'Beberapa kali seminggu', v:1},
+      {t:'Hampir tiap hari', v:2},
+      {t:'Lebih dari sekali sehari', v:3},
+    ]
+  },
+  {
+    cat:'sedentary',
+    text:'Berapa lama kamu biasanya duduk tanpa banyak bergerak dalam sehari?',
+    opts:[
+      {t:'Kurang dari 4 jam', v:0},
+      {t:'4–6 jam', v:1},
+      {t:'6–9 jam', v:2},
+      {t:'Lebih dari 9 jam', v:3},
+    ]
+  },
+  {
+    cat:'sleep',
+    text:'Bagaimana pola tidurmu belakangan ini?',
+    opts:[
+      {t:'Cukup & teratur, 7–8 jam', v:0},
+      {t:'Kadang kurang, sering begadang ringan', v:1},
+      {t:'Sering kurang dari 6 jam', v:2},
+      {t:'Berantakan, jam tidur tidak menentu', v:3},
+    ]
+  },
+  {
+    cat:'diet',
+    text:'Bagaimana pola makanmu sehari-hari secara umum?',
+    opts:[
+      {t:'Cukup seimbang, banyak sayur & serat', v:0},
+      {t:'Kadang seimbang, kadang asal makan', v:1},
+      {t:'Sering makan cepat saji / olahan', v:2},
+      {t:'Jarang sekali makan sayur atau makanan utuh', v:3},
+    ]
+  }
+];
+
+const catInfo = {
+  sugary_drinks:{name:'Sugary Drinks', emoji:'🥤'},
+  sweet_snacks:{name:'Sweet Snacks', emoji:'🍰'},
+  sedentary:{name:'Sedentary Trap', emoji:'🪑'},
+  sleep:{name:'Sleep Debt', emoji:'🌙'},
+  diet:{name:'Unbalanced Diet', emoji:'🍜'}
+};
+
+let qState = { current:0, answers:new Array(questions.length).fill(null) };
+
+const quizProgress = document.getElementById('quizProgress');
+const qCount = document.getElementById('qCount');
+const qText = document.getElementById('qText');
+const qOptions = document.getElementById('qOptions');
+const qBack = document.getElementById('qBack');
+const qNext = document.getElementById('qNext');
+const quizCard = document.getElementById('quizCard');
+const resultCard = document.getElementById('resultCard');
+
+for(let i=0;i<questions.length;i++){
+  const seg = document.createElement('i');
+  quizProgress.appendChild(seg);
+}
+
+function renderQuiz(){
+  const idx = qState.current;
+  const q = questions[idx];
+  qCount.textContent = `Pertanyaan ${idx+1} / ${questions.length}`;
+  qText.textContent = q.text;
+  qOptions.innerHTML = '';
+  q.opts.forEach((opt, oi)=>{
+    const btn = document.createElement('button');
+    btn.type='button';
+    btn.className = 'q-opt' + (qState.answers[idx]===oi ? ' sel':'');
+    btn.innerHTML = `<span class="dot"></span><span>${opt.t}</span>`;
+    btn.addEventListener('click', ()=>{
+      qState.answers[idx]=oi;
+      renderQuiz();
+    });
+    qOptions.appendChild(btn);
+  });
+  [...quizProgress.children].forEach((seg,i)=>{
+    seg.className = i<idx ? 'done' : (i===idx ? 'current':'');
+  });
+  qBack.style.visibility = idx===0 ? 'hidden':'visible';
+  qNext.disabled = qState.answers[idx]===null;
+  qNext.textContent = idx===questions.length-1 ? 'Lihat hasil →' : 'Lanjut →';
+}
+
+qBack.addEventListener('click', ()=>{
+  if(qState.current>0){ qState.current--; renderQuiz(); }
+});
+qNext.addEventListener('click', ()=>{
+  if(qState.answers[qState.current]===null) return;
+  if(qState.current < questions.length-1){
+    qState.current++; renderQuiz();
+  } else {
+    showResult();
+  }
+});
+
+let dominantTrap = null;
+let totalScore = 0;
+
+function showResult(){
+  const scores = {sugary_drinks:0,sweet_snacks:0,sedentary:0,sleep:0,diet:0};
+  qState.answers.forEach((ai, qi)=>{
+    const q = questions[qi];
+    scores[q.cat] += q.opts[ai].v;
+  });
+  totalScore = Object.values(scores).reduce((a,b)=>a+b,0);
+  dominantTrap = Object.keys(scores).reduce((a,b)=> scores[b]>scores[a] ? b : a);
+
+  let riskClass, riskLabel, resultTitle, resultCopy;
+  if(totalScore <= 4){
+    riskClass='risk-low'; riskLabel='🟢 Low Sugar Trap';
+    resultTitle='Cukup aman, tetap waspada.';
+    resultCopy='Kebiasaanmu sejauh ini cukup terjaga. Tapi jebakan gula sering datang pelan-pelan — tetap kenali polanya di bawah.';
+  } else if(totalScore <= 9){
+    riskClass='risk-med'; riskLabel='🟠 Medium Sugar Trap';
+    resultTitle='Ada beberapa jaring yang mulai menjeratmu.';
+    resultCopy='Beberapa kebiasaan hidupmu berpotensi menumpuk risiko dari waktu ke waktu. Yuk mulai putus satu per satu.';
+  } else {
+    riskClass='risk-high'; riskLabel='🔴 High Sugar Trap';
+    resultTitle='Beberapa kebiasaan sudah cukup mendalam.';
+    resultCopy='Small habit × repeated every day = bigger risk. Ini bukan vonis — ini titik awal yang baik untuk mulai berubah.';
+  }
+
+  const ct = catInfo[dominantTrap];
+  document.getElementById('riskTag').className = 'risk-tag ' + riskClass;
+  document.getElementById('riskTag').textContent = riskLabel;
+  document.getElementById('resultTitle').innerHTML = `Jebakan terbesarmu: <span>${ct.emoji} ${ct.name}</span>`;
+  document.getElementById('resultScore').textContent = `Skor total: ${totalScore} / 15`;
+  document.getElementById('resultCopy').textContent = resultCopy;
+
+  quizCard.classList.add('hidden');
+  resultCard.classList.remove('hidden');
+  resultCard.scrollIntoView({behavior:'smooth', block:'center'});
+
+  renderTraps();
+  selectChallenge(dominantTrap);
+}
+
+document.getElementById('qRetake').addEventListener('click', ()=>{
+  qState = { current:0, answers:new Array(questions.length).fill(null) };
+  resultCard.classList.add('hidden');
+  quizCard.classList.remove('hidden');
+  renderQuiz();
+  quizCard.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+renderQuiz();
+
+/* ============ TRAP REVEAL ============ */
+const trapData = {
+  sugary_drinks:{
+    habit:'Minuman berpemanis (teh kemasan, kopi kekinian, soda, jus kemasan)',
+    impact:'Asupan gula tambahan harian jadi jauh lebih tinggi dari yang disadari — satu gelas bisa menyumbang gula setara beberapa sendok makan.',
+    alt:'Coba air putih, infused water, atau minuman tanpa gula tambahan.'
+  },
+  sweet_snacks:{
+    habit:'Camilan manis (kue, gorengan bergula, cokelat, permen)',
+    impact:'Camilan manis sering dimakan tanpa disadari jumlahnya, menambah kalori & gula di luar makan utama.',
+    alt:'Ganti dengan buah potong, kacang tanpa garam, atau camilan rendah gula.'
+  },
+  sedentary:{
+    habit:'Duduk terlalu lama tanpa bergerak',
+    impact:'Tubuh yang jarang bergerak membuat gula darah lebih sulit terpakai secara efisien oleh otot.',
+    alt:'Berdiri & jalan singkat tiap 1 jam, atau ambil tangga alih-alih lift.'
+  },
+  sleep:{
+    habit:'Kurang tidur atau jam tidur berantakan',
+    impact:'Tidur yang kurang bisa mengganggu keseimbangan hormon yang mengatur rasa lapar dan gula darah.',
+    alt:'Coba jadwal tidur yang lebih konsisten, mulai dari 7 jam per malam.'
+  },
+  diet:{
+    habit:'Pola makan tidak seimbang, minim serat',
+    impact:'Makanan olahan & rendah serat membuat gula darah naik lebih cepat dan lebih sering.',
+    alt:'Tambahkan sayur, buah, dan biji-bijian utuh ke piring hari ini.'
+  }
+};
+
+function renderTraps(){
+  const grid = document.getElementById('trapGrid');
+  grid.innerHTML = '';
+  Object.keys(catInfo).forEach((key, i)=>{
+    const info = catInfo[key];
+    const data = trapData[key];
+    const isMatch = key === dominantTrap;
+    const card = document.createElement('div');
+    card.className = 'trap-card' + (isMatch ? ' match':'');
+    card.innerHTML = `
+      <button class="trap-head" type="button">
+        <div>
+          <div class="trap-id">SUGAR TRAP #0${i+1}</div>
+          <div class="trap-name">${info.emoji} ${info.name}</div>
+        </div>
+        <span class="trap-chev">▾</span>
+      </button>
+      <div class="trap-body">
+        <div class="trap-body-in">
+          <div class="trap-flow">
+            <div class="step habit">${data.habit}</div>
+            <div class="arrow">↓ berdampak pada</div>
+            <div class="step">${data.impact}</div>
+            <div class="arrow">↓ coba alternatifnya</div>
+            <div class="step alt">${data.alt}</div>
+          </div>
+        </div>
+      </div>
+    `;
+    card.querySelector('.trap-head').addEventListener('click', ()=>{
+      card.classList.toggle('open');
+    });
+    grid.appendChild(card);
+  });
+  if(dominantTrap){
+    grid.children[Object.keys(catInfo).indexOf(dominantTrap)].classList.add('open');
+  }
+}
+renderTraps();
+
+/* ============ BREAK THE TRAP (7-DAY CHALLENGE) ============ */
+const challengeData = {
+  sugary_drinks:[
+    'Ganti satu minuman manis hari ini dengan air putih.',
+    'Cek label gula pada minuman yang biasa kamu beli.',
+    'Pilih minuman tanpa gula tambahan sepanjang hari.',
+    'Catat berapa kali kamu ingin minum minuman manis hari ini.',
+    'Bawa botol minum sendiri ke mana pun kamu pergi.',
+    'Coba infused water sebagai pengganti minuman manis.',
+    'Refleksi: minuman manis mana yang paling sering menggodamu?'
+  ],
+  sweet_snacks:[
+    'Ganti satu camilan manis dengan buah potong.',
+    'Perhatikan berapa kali kamu ngemil manis hari ini.',
+    'Simpan camilan manis di tempat yang tidak mudah terlihat.',
+    'Coba camilan tinggi protein sebagai pengganti.',
+    'Makan camilan hanya di waktu yang kamu tentukan, bukan asal.',
+    'Bawa camilan sehat dari rumah agar tidak tergoda beli.',
+    'Refleksi: kapan biasanya kamu paling ingin camilan manis?'
+  ],
+  sedentary:[
+    'Berdiri dan regangkan badan tiap 1 jam duduk.',
+    'Pilih tangga daripada lift/eskalator hari ini.',
+    'Jalan kaki 10 menit setelah makan.',
+    'Set pengingat untuk bergerak tiap jam.',
+    'Coba kerja/belajar sambil berdiri selama 15 menit.',
+    'Lakukan peregangan ringan sebelum tidur.',
+    'Refleksi: di jam berapa kamu paling lama duduk diam?'
+  ],
+  sleep:[
+    'Tentukan jam tidur targetmu malam ini.',
+    'Matikan layar 30 menit sebelum tidur.',
+    'Hindari kafein setelah jam 4 sore.',
+    'Coba tidur 30 menit lebih awal dari biasanya.',
+    'Buat kamar senyaman mungkin untuk tidur.',
+    'Bangun di jam yang sama seperti kemarin.',
+    'Refleksi: apa yang biasanya membuat tidurmu tertunda?'
+  ],
+  diet:[
+    'Tambahkan satu porsi sayur ke makanmu hari ini.',
+    'Coba makan buah utuh alih-alih jus.',
+    'Pilih biji-bijian utuh dibanding olahan.',
+    'Perhatikan porsi makanmu tanpa menghakimi diri sendiri.',
+    'Masak satu menu sederhana dari bahan segar.',
+    'Kurangi satu porsi gorengan hari ini.',
+    'Refleksi: pola makan seperti apa yang paling realistis buatmu?'
+  ]
+};
+
+let chState = { cat:'sugary_drinks', done:new Array(7).fill(false) };
+
+function selectChallenge(cat){
+  chState = { cat, done:new Array(7).fill(false) };
+  renderChallengeSelect();
+  renderChallenge();
+}
+
+function renderChallengeSelect(){
+  const wrap = document.getElementById('challengeSelect');
+  wrap.innerHTML='';
+  Object.keys(catInfo).forEach(key=>{
+    const info = catInfo[key];
+    const chip = document.createElement('button');
+    chip.type='button';
+    chip.className='chip' + (key===chState.cat ? ' active':'');
+    chip.textContent = `${info.emoji} ${info.name}`;
+    chip.addEventListener('click', ()=> selectChallenge(key));
+    wrap.appendChild(chip);
+  });
+}
+
+function renderChallenge(){
+  const info = catInfo[chState.cat];
+  document.getElementById('chId').textContent = 'YOUR 7-DAY CHALLENGE';
+  document.getElementById('chName').textContent = `${info.emoji} ${info.name}`;
+  const list = document.getElementById('chDays');
+  list.innerHTML='';
+  challengeData[chState.cat].forEach((task, i)=>{
+    const row = document.createElement('div');
+    row.className = 'day-row' + (chState.done[i] ? ' done':'');
+    row.innerHTML = `
+      <span class="day-num">HARI ${i+1}</span>
+      <span class="day-check">${chState.done[i] ? '✓':''}</span>
+      <span class="day-text">${task}</span>
+    `;
+    row.addEventListener('click', ()=>{
+      chState.done[i] = !chState.done[i];
+      renderChallenge();
+    });
+    list.appendChild(row);
+  });
+  const doneCount = chState.done.filter(Boolean).length;
+  document.getElementById('chFire').textContent = `🔥 ${doneCount} / 7 trap broken`;
+  document.getElementById('chCelebrate').classList.toggle('hidden', doneCount < 7);
+}
+renderChallengeSelect();
+renderChallenge();
+
+/* ============ SUGAR JOURNAL ============ */
+const journalHabits = [
+  {e:'🥤', label:'Tanpa minuman manis'},
+  {e:'🍰', label:'Tanpa camilan manis'},
+  {e:'🏃', label:'Aktivitas fisik'},
+  {e:'💧', label:'Cukup air putih'},
+  {e:'🌙', label:'Tidur cukup'}
+];
+const days = ['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+let journalState = journalHabits.map(()=> new Array(7).fill(false));
+
+function renderJournal(){
+  const table = document.getElementById('journalTable');
+  let head = '<tr><th>Kebiasaan</th>' + days.map(d=>`<th>${d}</th>`).join('') + '</tr>';
+  let body = journalHabits.map((h, hi)=>{
+    let cells = journalState[hi].map((val, di)=>
+      `<td><span class="jcell${val?' on':''}" data-h="${hi}" data-d="${di}">${val?'✓':''}</span></td>`
+    ).join('');
+    return `<tr><td>${h.e} ${h.label}</td>${cells}</tr>`;
+  }).join('');
+  table.innerHTML = head + body;
+
+  table.querySelectorAll('.jcell').forEach(cell=>{
+    cell.addEventListener('click', ()=>{
+      const h = +cell.dataset.h, d = +cell.dataset.d;
+      journalState[h][d] = !journalState[h][d];
+      renderJournal();
+    });
+  });
+
+  const total = journalState.flat().filter(Boolean).length;
+  const max = journalHabits.length * 7;
+  document.getElementById('journalSummary').textContent = `${total} dari ${max} dicentang minggu ini`;
+  document.getElementById('journalBar').style.width = (total/max*100) + '%';
+}
+renderJournal();
+
+/* ============ SUGAR TRAP LAB (MINI GAME) ============ */
+const labRounds = [
+  {
+    q:'Mana yang mengandung gula tambahan paling banyak?',
+    opts:[
+      {e:'🧃', t:'Jus kemasan', sugar:22, correct:true},
+      {e:'💧', t:'Air putih', sugar:0},
+      {e:'🍵', t:'Teh tawar', sugar:0},
+    ],
+    fact:'Jus kemasan sering mengandung gula tambahan setara 5–6 sendok teh per gelas, meski rasanya "sehat".'
+  },
+  {
+    q:'Mana yang gulanya paling tinggi di antara ini?',
+    opts:[
+      {e:'☕', t:'Kopi susu kekinian', sugar:20, correct:true},
+      {e:'☕', t:'Kopi hitam tanpa gula', sugar:0},
+      {e:'💧', t:'Air mineral', sugar:0},
+    ],
+    fact:'Kopi susu kekinian bisa mengandung gula tambahan yang cukup tinggi dari sirup dan susu kental manis.'
+  },
+  {
+    q:'Mana camilan dengan gula tersembunyi paling banyak?',
+    opts:[
+      {e:'🥣', t:'Sereal manis', sugar:12, correct:true},
+      {e:'🥜', t:'Kacang tanpa garam', sugar:0},
+      {e:'🍎', t:'Buah apel', sugar:0},
+    ],
+    fact:'Banyak sereal sarapan mengandung gula tambahan tinggi meski dikemas dengan citra "sehat" dan "bergizi".'
+  },
+  {
+    q:'Mana yang paling banyak gula tambahannya?',
+    opts:[
+      {e:'🥤', t:'Minuman soda', sugar:35, correct:true},
+      {e:'🍋', t:'Air lemon tanpa gula', sugar:0},
+      {e:'🫖', t:'Teh herbal tawar', sugar:0},
+    ],
+    fact:'Satu kaleng soda bisa mengandung gula tambahan setara 8–9 sendok teh — hampir batas harian yang disarankan.'
+  }
+];
+let labState = { round:0, score:0, answered:false };
+
+function renderLab(){
+  const r = labRounds[labState.round];
+  document.getElementById('labRound').textContent = `Ronde ${labState.round+1} / ${labRounds.length}`;
+  document.getElementById('labQ').textContent = r.q;
+  document.getElementById('labScore').textContent = `Skor: ${labState.score} / ${labRounds.length}`;
+  const optWrap = document.getElementById('labOptions');
+  optWrap.innerHTML='';
+  const feedback = document.getElementById('labFeedback');
+  feedback.classList.add('hidden');
+  document.getElementById('labNext').classList.add('hidden');
+  labState.answered = false;
+
+  r.opts.forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.type='button';
+    btn.className='lab-opt';
+    btn.innerHTML = `<div class="emo">${opt.e}</div><div class="lbl">${opt.t}</div>`;
+    btn.addEventListener('click', ()=>{
+      if(labState.answered) return;
+      labState.answered = true;
+      const chosenCorrect = !!opt.correct;
+      if(chosenCorrect) labState.score++;
+      [...optWrap.children].forEach((child, i)=>{
+        if(r.opts[i].correct) child.classList.add('correct');
+        else if(child===btn) child.classList.add('wrong');
+      });
+      feedback.classList.remove('hidden');
+      feedback.innerHTML = `<strong>${chosenCorrect ? 'Tepat!' : 'Belum tepat.'}</strong> ${r.fact}`;
+      document.getElementById('labScore').textContent = `Skor: ${labState.score} / ${labRounds.length}`;
+      if(labState.round < labRounds.length-1){
+        document.getElementById('labNext').classList.remove('hidden');
+      } else {
+        feedback.innerHTML += `<br><br><strong>Selesai!</strong> Skor akhirmu ${labState.score} dari ${labRounds.length}.`;
+      }
+    });
+    optWrap.appendChild(btn);
+  });
+}
+document.getElementById('labNext').addEventListener('click', ()=>{
+  if(labState.round < labRounds.length-1){
+    labState.round++;
+    renderLab();
+  }
+});
+renderLab();
+
+/* ============ MYTH VS FACT ============ */
+const mythItems = [
+  {m:'"Saya masih muda, jadi tidak perlu khawatir diabetes."', f:'Usia muda tidak otomatis membuat seseorang bebas dari risiko. Pola makan, aktivitas fisik, berat badan, dan kebiasaan sehari-hari tetap berperan.'},
+  {m:'"Kalau tidak makan nasi, berarti sudah sehat."', f:'Kualitas keseluruhan pola makan lebih penting daripada sekadar menghindari satu jenis makanan.'},
+  {m:'"Yang penting tidak makan yang manis-manis, minuman kemasan aman-aman saja."', f:'Banyak minuman kemasan "less sugar" atau "rasa buah" tetap mengandung gula tambahan yang cukup tinggi.'},
+  {m:'"Kalau badan masih kurus, berarti tidak berisiko."', f:'Berat badan hanya salah satu faktor. Pola makan, aktivitas fisik, tidur, dan riwayat keluarga juga berperan besar.'},
+];
+let mythIdx = 0;
+let mythFlipped = false;
+
+function renderMyth(){
+  document.getElementById('mythText').textContent = mythItems[mythIdx].m;
+  document.getElementById('factText').textContent = mythItems[mythIdx].f;
+  document.getElementById('mythFront').classList.toggle('show', !mythFlipped);
+  document.getElementById('mythBack').classList.toggle('show', mythFlipped);
+  document.getElementById('mythFlip').textContent = mythFlipped ? 'Lihat mitos' : 'Balik kartu';
+  const dots = document.getElementById('mythDots');
+  dots.innerHTML = mythItems.map((_,i)=>`<i class="${i===mythIdx?'on':''}"></i>`).join('');
+}
+document.getElementById('mythFlip').addEventListener('click', ()=>{
+  mythFlipped = !mythFlipped;
+  renderMyth();
+});
+document.getElementById('mythNext').addEventListener('click', ()=>{
+  mythIdx = (mythIdx+1) % mythItems.length;
+  mythFlipped=false;
+  renderMyth();
+});
+document.getElementById('mythPrev').addEventListener('click', ()=>{
+  mythIdx = (mythIdx-1+mythItems.length) % mythItems.length;
+  mythFlipped=false;
+  renderMyth();
+});
+renderMyth();
+
+/* ============ ASK THE EXPERT ============ */
+document.getElementById('expertSend').addEventListener('click', ()=>{
+  const val = document.getElementById('expertInput').value.trim();
+  const msg = document.getElementById('expertMsg');
+  if(!val) return;
+  msg.style.display='block';
+  document.getElementById('expertInput').value='';
+});
+
+})();
+</script>
+</body>
+</html>
